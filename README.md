@@ -103,7 +103,7 @@ uv run scripts/build_world_map.py /tmp/countries-110m.json /tmp/countries-50m.js
 - ファイル名は `peru-1.webp` のように英小文字にします
 - 元写真から `uv run scripts/build_travel_images.py 元写真.jpg` で、サイト用の画像をまとめて作ります（向きを直し、GPS などの EXIF は書き込みません）
   - `images/travel/名前.webp`: 長辺 1200px・品質 90。スマホと普通の画面で表示します
-  - `images/travel/large/名前.webp`: 長辺 2000px・品質 85。高解像度の大きな画面だけが読みます。元写真が 1200px 以下なら作りません
+  - `images/travel/large/名前.webp`: 長辺 2400px・品質 90。高解像度の大きな画面だけが読みます。元写真が 1200px 以下なら作りません
   - `images/travel/thumb/名前.webp`: 96x72px。Travel カードの「Photos」ボタン用です
   - large を作ったときは、表示される `srcset` をそのまま `TRAVEL_PHOTOS` の行に書きます
   - 元写真が無い写真のサムネイルだけなら、引数なしの `uv run scripts/build_travel_images.py` で作れます。CI でサムネイルと large の有無を確かめます

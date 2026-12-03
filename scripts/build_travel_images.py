@@ -6,7 +6,7 @@
 
 1枚の元写真から次の3つを作る(ファイル名は同じ。例: peru-1.webp)。
   images/travel/peru-1.webp        長辺 1200px・品質 90。スマホと普通の画面で見る
-  images/travel/large/peru-1.webp  長辺 2000px・品質 85。高解像度の大きな画面だけが読む(srcset)
+  images/travel/large/peru-1.webp  長辺 2400px・品質 90。高解像度の大きな画面だけが読む(srcset)
                                    元写真が 1200px 以下なら作らない
   images/travel/thumb/peru-1.webp  96x72px。Travel カードの「Photos」ボタンに重ねる小さな写真
 
@@ -26,8 +26,9 @@ ROOT = Path(__file__).resolve().parent.parent
 TRAVEL_DIR = ROOT / "images" / "travel"
 LARGE_DIR = TRAVEL_DIR / "large"
 THUMB_DIR = TRAVEL_DIR / "thumb"
-# 写真の束は最大 860px 幅。スマホ(幅 400px 前後 x 3倍)は 1200px、Retina の PC は 2000px で足りる
-SIZES = [(TRAVEL_DIR, 1200, 90), (LARGE_DIR, 2000, 85)]
+# 写真の束は最大 860px 幅。スマホ(幅 400px 前後 x 3倍)は 1200px で足りる。
+# Retina の PC (最大 1720px) は、圧縮の劣化も減らすため余裕をもって 2400px・品質 90 にする
+SIZES = [(TRAVEL_DIR, 1200, 90), (LARGE_DIR, 2400, 90)]
 THUMB_SIZE = (96, 72)  # 表示の 32x24px の3倍
 THUMB_QUALITY = 75
 
