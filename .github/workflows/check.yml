@@ -35,6 +35,15 @@ jobs:
           for file in js/*.js; do
             node --check "$file"
           done
+      # Travel カードのボタンが読むサムネイルが、写真ごとにあるか確かめる
+      - run: |
+          missing=0
+          for src in $(grep -oE "src: '[^']+'" js/travel-photos.js | cut -d"'" -f2); do
+            thumb="images/travel/thumb/${src##*/}"
+            [ -f "$src" ] || { echo "写真がありません: $src"; missing=1; }
+            [ -f "$thumb" ] || { echo "サムネイルがありません: $thumb (uv run scripts/build_travel_thumbs.py)"; missing=1; }
+          done
+          exit $missing
 
   links:
     runs-on: ubuntu-latest

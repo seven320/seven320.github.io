@@ -232,11 +232,20 @@
       var last = TRAVEL_PHOTOS.length - 1;
       peek.hidden = false;
       // 画面の近くに来てから読む(loading="lazy" はかなり手前で読んでしまうので自前で見張る)
+      // 表示は小さいので、images/travel/thumb/ のサムネイル(scripts/build_travel_thumbs.py で作る)を読む。
+      // サムネイルが無ければ元の写真を使う。
+      function showThumb(img, photo) {
+        img.onerror = function() {
+          img.onerror = null;
+          img.src = photo.src;
+        };
+        img.src = photo.src.replace(/[^/]+$/, 'thumb/$&');
+      }
       new IntersectionObserver(function(entries, observer) {
         if (!entries[0].isIntersecting) return;
         observer.disconnect();
-        peekImages[0].src = TRAVEL_PHOTOS[Math.max(0, last - 1)].src;
-        peekImages[1].src = TRAVEL_PHOTOS[last].src;
+        showThumb(peekImages[0], TRAVEL_PHOTOS[Math.max(0, last - 1)]);
+        showThumb(peekImages[1], TRAVEL_PHOTOS[last]);
       }, { rootMargin: '200px' }).observe(peek);
       peek.addEventListener('click', function() { open(TRAVEL_PHOTOS[0].country, peek); });
     }

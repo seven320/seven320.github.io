@@ -101,6 +101,7 @@ uv run scripts/build_world_map.py /tmp/countries-110m.json /tmp/countries-50m.js
 - 置く前に、写真の向きを直してから撮影場所の GPS などの EXIF を消します（スマホの写真には位置情報が入っていることが多いです）
 - 長い辺を 1200px くらいに縮めて、WebP か JPEG にします。iPhone の HEIC は Safari 以外で表示できないので変換します
 - ファイル名は `peru-1.webp` のように英小文字にします
+- Travel カードの「Photos」ボタン用に、`images/travel/thumb/` に同じ名前の小さなサムネイル（96x72px）を置きます。写真を置いたら `uv run scripts/build_travel_thumbs.py` で作れます（CI でサムネイルの有無を確かめます）
 
 ## クレジット
 
