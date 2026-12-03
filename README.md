@@ -99,9 +99,14 @@ uv run scripts/build_world_map.py /tmp/countries-110m.json /tmp/countries-50m.js
 - `fit: 'contain'` を指定すると、写真を切り抜かず全体を表示します（未指定なら枠いっぱいに表示）
 - `geo: [緯度, 経度]` で地球儀の位置を指定できます。手動で補った代表座標には `geoApproximate: true` を付けると「付近」と表示します
 - 置く前に、写真の向きを直してから撮影場所の GPS などの EXIF を消します（スマホの写真には位置情報が入っていることが多いです）
-- 長い辺を 1200px くらいに縮めて、WebP か JPEG にします。iPhone の HEIC は Safari 以外で表示できないので変換します
+- iPhone の HEIC は Safari 以外で表示できないので、JPEG に変換してからスクリプトに渡します
 - ファイル名は `peru-1.webp` のように英小文字にします
-- Travel カードの「Photos」ボタン用に、`images/travel/thumb/` に同じ名前の小さなサムネイル（96x72px）を置きます。写真を置いたら `uv run scripts/build_travel_thumbs.py` で作れます（CI でサムネイルの有無を確かめます）
+- 元写真から `uv run scripts/build_travel_images.py 元写真.jpg` で、サイト用の画像をまとめて作ります（向きを直し、GPS などの EXIF は書き込みません）
+  - `images/travel/名前.webp`: 長辺 1200px・品質 90。スマホと普通の画面で表示します
+  - `images/travel/large/名前.webp`: 長辺 2000px・品質 85。高解像度の大きな画面だけが読みます。元写真が 1200px 以下なら作りません
+  - `images/travel/thumb/名前.webp`: 96x72px。Travel カードの「Photos」ボタン用です
+  - large を作ったときは、表示される `srcset` をそのまま `TRAVEL_PHOTOS` の行に書きます
+  - 元写真が無い写真のサムネイルだけなら、引数なしの `uv run scripts/build_travel_images.py` で作れます。CI でサムネイルと large の有無を確かめます
 
 ## クレジット
 

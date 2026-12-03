@@ -35,13 +35,16 @@ jobs:
           for file in js/*.js; do
             node --check "$file"
           done
-      # Travel カードのボタンが読むサムネイルが、写真ごとにあるか確かめる
+      # 写真ごとのサムネイルと、srcset に書いた大きい版の写真があるか確かめる
       - run: |
           missing=0
           for src in $(grep -oE "src: '[^']+'" js/travel-photos.js | cut -d"'" -f2); do
             thumb="images/travel/thumb/${src##*/}"
             [ -f "$src" ] || { echo "写真がありません: $src"; missing=1; }
-            [ -f "$thumb" ] || { echo "サムネイルがありません: $thumb (uv run scripts/build_travel_thumbs.py)"; missing=1; }
+            [ -f "$thumb" ] || { echo "サムネイルがありません: $thumb (uv run scripts/build_travel_images.py)"; missing=1; }
+          done
+          for large in $(grep -oE "images/travel/large/[^ ']+" js/travel-photos.js); do
+            [ -f "$large" ] || { echo "大きい版の写真がありません: $large"; missing=1; }
           done
           exit $missing
 

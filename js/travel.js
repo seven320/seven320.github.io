@@ -87,7 +87,14 @@
         // 次の写真は読み込みだけ先に済ませ、めくるまでは表示しない。
         if (i <= current + 1) {
           var img = card.querySelector('img');
-          if (!img.getAttribute('src')) img.src = card.photo.src;
+          if (!img.getAttribute('src')) {
+            // 大きな画面(高解像度)では srcset の large 版を読む。幅は stylesheet.css の .photo-stack-cards と揃える
+            if (card.photo.srcset) {
+              img.sizes = '(max-width: 960px) min(680px, 100vw), 860px';
+              img.srcset = card.photo.srcset;
+            }
+            img.src = card.photo.src;
+          }
         }
       });
       prevButton.disabled = current === 0;
@@ -232,7 +239,7 @@
       var last = TRAVEL_PHOTOS.length - 1;
       peek.hidden = false;
       // 画面の近くに来てから読む(loading="lazy" はかなり手前で読んでしまうので自前で見張る)
-      // 表示は小さいので、images/travel/thumb/ のサムネイル(scripts/build_travel_thumbs.py で作る)を読む。
+      // 表示は小さいので、images/travel/thumb/ のサムネイル(scripts/build_travel_images.py で作る)を読む。
       // サムネイルが無ければ元の写真を使う。
       function showThumb(img, photo) {
         img.onerror = function() {
