@@ -521,7 +521,7 @@ a.badge:not(.badge-master) {
 
 .travel {
   display: grid;
-  grid-template-columns: 180px 1fr;
+  grid-template-columns: 220px 1fr;
   gap: 32px;
   align-items: center;
   margin-top: 16px;
@@ -592,13 +592,16 @@ a.badge:not(.badge-master) {
   opacity: 1;
 }
 
-/* 写真の束を開くボタン: 小さな写真を2枚、少しずらして重ねる */
+/* 写真の束を開くボタン: 写真を3枚、扇状に重ねる。見た目はビューアーの写真カードに揃える */
 .photo-peek {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 8px;
-  padding: 6px 4px;
+  --peek-w: 150px;
+  --peek-h: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 20px;
+  padding: 0;
   border: 0;
   background: none;
   color: var(--accent);
@@ -611,43 +614,115 @@ a.badge:not(.badge-master) {
   display: none;
 }
 
-.photo-peek-card {
+.photo-peek:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+  border-radius: 8px;
+}
+
+/* 傾けたカードがはみ出す分の余白を含めた大きさ */
+.photo-peek-cards {
   position: relative;
   display: block;
-  width: 36px;
-  height: 28px;
-  padding: 2px;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  background: var(--bg-card);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-  transform: rotate(3deg);
-  transition: transform 0.15s ease-out, border-color 0.15s;
+  width: calc(var(--peek-w) + 40px);
+  height: calc(var(--peek-h) + 24px);
 }
 
-.photo-peek-card + .photo-peek-card {
-  margin-left: -46px;
+.photo-peek-card {
+  position: absolute;
+  top: 12px;
+  left: 20px;
+  display: block;
+  width: var(--peek-w);
+  height: var(--peek-h);
+  overflow: hidden;
+  border: 1px solid rgba(177, 203, 213, 0.18);
+  border-radius: 8px;
+  background: #101c25;
+  box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.85);
+  transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1), filter 0.25s, border-color 0.25s;
 }
 
-.photo-peek-card:first-child {
-  transform: translate(4px, -4px) rotate(-4deg);
+/* 一番上(最初に開く写真) */
+.photo-peek-card:nth-child(1) {
+  z-index: 3;
+  transform: rotate(-2deg);
 }
 
-.photo-peek:hover .photo-peek-card {
+.photo-peek-card:nth-child(2) {
+  z-index: 2;
+  filter: brightness(0.6) saturate(0.75);
+  transform: translate(16px, -6px) rotate(7deg);
+}
+
+.photo-peek-card:nth-child(3) {
+  z-index: 1;
+  filter: brightness(0.45) saturate(0.7);
+  transform: translate(-14px, -4px) rotate(-10deg);
+}
+
+/* 一番上の写真の四隅に、ビューアーと同じ印を付ける */
+.photo-peek-card:nth-child(1)::after {
+  position: absolute;
+  inset: 8px;
+  background:
+    linear-gradient(#fff, #fff) top left / 8px 1px,
+    linear-gradient(#fff, #fff) top left / 1px 8px,
+    linear-gradient(#fff, #fff) bottom right / 8px 1px,
+    linear-gradient(#fff, #fff) bottom right / 1px 8px;
+  background-repeat: no-repeat;
+  opacity: 0.55;
+  content: "";
+}
+
+.photo-peek:hover .photo-peek-card:nth-child(1),
+.photo-peek:focus-visible .photo-peek-card:nth-child(1) {
   border-color: var(--accent);
-  transform: translate(2px, 2px) rotate(4deg);
+  transform: translateY(-6px) rotate(-1deg);
 }
 
-.photo-peek:hover .photo-peek-card:first-child {
-  transform: translate(6px, -6px) rotate(-8deg);
+.photo-peek:hover .photo-peek-card:nth-child(2),
+.photo-peek:focus-visible .photo-peek-card:nth-child(2) {
+  filter: brightness(0.8) saturate(0.9);
+  transform: translate(30px, -10px) rotate(12deg);
+}
+
+.photo-peek:hover .photo-peek-card:nth-child(3),
+.photo-peek:focus-visible .photo-peek-card:nth-child(3) {
+  filter: brightness(0.65) saturate(0.85);
+  transform: translate(-26px, -6px) rotate(-15deg);
 }
 
 .photo-peek-card img {
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: 2px;
   object-fit: cover;
+}
+
+.photo-peek-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 20px;
+  letter-spacing: 0.04em;
+}
+
+.photo-peek-count {
+  color: var(--text-sub);
+}
+
+.photo-peek-count::before {
+  content: "· ";
+}
+
+.photo-peek-arrow {
+  transition: transform 0.2s ease-out;
+}
+
+.photo-peek:hover .photo-peek-arrow,
+.photo-peek:focus-visible .photo-peek-arrow {
+  transform: translateX(4px);
 }
 
 /* 写真を主役にした旅の記録。地球儀は撮影場所をたどるための小さな地図。 */
@@ -1458,6 +1533,25 @@ a.badge:not(.badge-master) {
   .travel {
     grid-template-columns: 1fr;
   }
+  /* 写真の束は件数の右に並べ、少し小さくする */
+  .travel-info {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+
+  .travel-info h3 { grid-column: 1 / -1; }
+
+  .photo-peek {
+    --peek-w: 120px;
+    --peek-h: 90px;
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    align-items: center;
+    margin-top: 0;
+  }
+
+  .photo-peek-text { padding-left: 0; }
 }
 
 /* 拡大時にも、ナビゲーションが画面の大部分を覆わないようにする。 */
