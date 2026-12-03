@@ -8,7 +8,7 @@
   images/travel/peru-1.webp        長辺 1200px・品質 90。スマホと普通の画面で見る
   images/travel/large/peru-1.webp  長辺 2400px・品質 90。高解像度の大きな画面だけが読む(srcset)
                                    元写真が 1200px 以下なら作らない
-  images/travel/thumb/peru-1.webp  96x72px。Travel カードの「Photos」ボタンに重ねる小さな写真
+  images/travel/thumb/peru-1.webp  360x270px。Travel カードの「Photos」ボタンに扇状に重ねる写真
 
 元写真から作り直す(JPEG / PNG。EXIF の向きに回し、GPS などの EXIF は書き込まない):
   uv run scripts/build_travel_images.py images/travel/peru-1.jpg
@@ -29,8 +29,8 @@ THUMB_DIR = TRAVEL_DIR / "thumb"
 # 写真の束は最大 860px 幅。スマホ(幅 400px 前後 x 3倍)は 1200px で足りる。
 # Retina の PC (最大 1720px) は、圧縮の劣化も減らすため余裕をもって 2400px・品質 90 にする
 SIZES = [(TRAVEL_DIR, 1200, 90), (LARGE_DIR, 2400, 90)]
-THUMB_SIZE = (96, 72)  # 表示の 32x24px の3倍
-THUMB_QUALITY = 75
+THUMB_SIZE = (360, 270)  # 表示の 150x112px を高解像度の画面でもくっきり出す大きさ
+THUMB_QUALITY = 80
 
 
 def build_thumb(image, name):

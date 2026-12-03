@@ -175,11 +175,14 @@
           <div class="travel-info">
             <h3>Travel</h3>
             <p class="travel-count">34<small>countries + Antarctica</small></p>
-            <!-- 写真の束を開くボタン。写真があるときだけ JS で出す -->
+            <!-- 写真の束を開くボタン。最初に開く写真を一番上にして3枚を扇状に重ねる。写真があるときだけ JS で出す -->
             <button type="button" class="photo-peek" aria-label="旅行の写真を見る" hidden>
-              <span class="photo-peek-card"><img src="data:," alt=""></span>
-              <span class="photo-peek-card"><img src="data:," alt=""></span>
-              <span class="photo-peek-text">Photos</span>
+              <span class="photo-peek-cards">
+                <span class="photo-peek-card"><img src="data:," alt=""></span>
+                <span class="photo-peek-card"><img src="data:," alt=""></span>
+                <span class="photo-peek-card"><img src="data:," alt=""></span>
+              </span>
+              <span class="photo-peek-text">Photos<span class="photo-peek-count"></span><span class="photo-peek-arrow" aria-hidden="true">→</span></span>
             </button>
           </div>
           <!-- JS で SVG をページに埋め込み、行った国を押すとその国の写真を出す。埋め込めないときは画像のまま -->
