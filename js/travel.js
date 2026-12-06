@@ -232,11 +232,13 @@
       if (e.target === dialog || e.target === main) close();
     });
 
-    // Travel カードの小さな写真(最後の2枚を見せる)
+    // Travel カードの写真の束。押すと最初に開く写真を一番上にして、続く写真を後ろに重ねる
     var peek = document.querySelector('.photo-peek');
     if (peek) {
       var peekImages = peek.querySelectorAll('img');
-      var last = TRAVEL_PHOTOS.length - 1;
+      var count = peek.querySelector('.photo-peek-count');
+      if (count) count.textContent = TRAVEL_PHOTOS.length;
+      peek.setAttribute('aria-label', '旅行の写真を見る（' + TRAVEL_PHOTOS.length + '枚）');
       peek.hidden = false;
       // 画面の近くに来てから読む(loading="lazy" はかなり手前で読んでしまうので自前で見張る)
       // 表示は小さいので、images/travel/thumb/ のサムネイル(scripts/build_travel_images.py で作る)を読む。
@@ -251,10 +253,11 @@
       new IntersectionObserver(function(entries, observer) {
         if (!entries[0].isIntersecting) return;
         observer.disconnect();
-        showThumb(peekImages[0], TRAVEL_PHOTOS[Math.max(0, last - 1)]);
-        showThumb(peekImages[1], TRAVEL_PHOTOS[last]);
+        peekImages.forEach(function(img, i) {
+          showThumb(img, TRAVEL_PHOTOS[i % TRAVEL_PHOTOS.length]);
+        });
       }, { rootMargin: '200px' }).observe(peek);
-      peek.addEventListener('click', function() { open(TRAVEL_PHOTOS[0].country, peek); });
+      peek.addEventListener('click', function() { open(TRAVEL_PHOTOS[0].country, peek, TRAVEL_PHOTOS[0]); });
     }
 
     // #photo=... の URL で来たら、その写真を開く
