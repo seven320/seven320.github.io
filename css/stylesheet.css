@@ -452,6 +452,11 @@ a.badge:not(.badge-master) {
   font-size: 0.9em;
 }
 
+/* Travel カードの下の 100 dreams へのリンク */
+.dreams-link {
+  margin: 20px 0 0;
+}
+
 .contact .i {
   margin-right: 8px;
   color: var(--accent);
